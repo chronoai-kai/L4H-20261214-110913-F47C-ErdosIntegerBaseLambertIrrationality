@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer \\(t\\ge 2\\)",
+      "id": "integer-base",
+      "lean_fragment": "∀ t : ℤ, 2 ≤ t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "求和指标遍历所有正整数。",
+      "id": "positive-index",
+      "lean_fragment": "fun n : ℕ+ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{t^n-1}",
+      "id": "real-reciprocal",
+      "lean_fragment": "(1 : ℝ) / ((t : ℝ) ^ (n : ℕ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n\\sum_{n=1}^{\\infty}\\frac{1}{t^n-1}=\\sum_{n=1}^{\\infty}\\frac{d(n)}{t^n}\n\\]\n\n其中 \\(d(n)\\) 表示 \\(n\\) 的正约数个数。",
+      "id": "equal-sums-and-divisors",
+      "lean_fragment": "tsum (fun n : ℕ+ => (1 : ℝ) / ((t : ℝ) ^ (n : ℕ) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "的共同和都是无理数。",
+      "id": "affirmative-irrationality",
+      "lean_fragment": "Irrational (tsum (fun n : ℕ+ => (1 : ℝ) / ((t : ℝ) ^ (n : ℕ) - 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-73a927f853af546d03338ee5a0c21191d005181f",
+  "reading": {
+    "en": {
+      "contribution": "The registered target states that the reciprocal Lambert sum is irrational for each integer base at least two. The ordinary Lambert identity identifies this value with the divisor-count series in the bilingual statement.",
+      "credit": "Paul Erdős proved the positive integer-base theorem in 1948 and restated it in 1988. Sarvadaman Chowla posed the broader rational-argument question in 1947. Will Cook authored the cited Plectis Lean formalization.",
+      "motivation": "The same Lambert series can be read as a sum of reciprocals or as a generating series for divisor counts. Erdős’s integer-base theorem gives a proved case of Chowla’s conjecture for rational bases greater than one.",
+      "statement": "For each integer \\(t\\ge 2\\), the common value of the Lambert series\n\n\\[\n\\sum_{n=1}^{\\infty}\\frac{1}{t^n-1}=\\sum_{n=1}^{\\infty}\\frac{d(n)}{t^n}\n\\]\n\nis irrational, where \\(d(n)\\) is the number of positive divisors of \\(n\\).",
+      "title": "Irrationality of Lambert series at integer bases"
+    },
+    "zh": {
+      "contribution": "登记命题断言，对每个至少为二的整数底数，倒数 Lambert 级数的和是无理数。Lambert 恒等式把这个值与双语题面的正约数个数级数对应起来。",
+      "credit": "Paul Erdős 在 1948 年证明正整数底数定理，并于 1988 年重述。Sarvadaman Chowla 在 1947 年提出范围更广的有理参数问题。所引 Plectis Lean 形式化由 Will Cook 编写。",
+      "motivation": "同一个 Lambert 级数既可写成倒数之和，也可写成正约数个数的生成级数。Erdős 的整数底数定理是 Chowla 关于所有大于一的有理底数的猜想中已获证明的部分。",
+      "statement": "对每个整数 \\(t\\ge 2\\)，下列两种 Lambert 级数写法的共同和都是无理数。\n\n\\[\n\\sum_{n=1}^{\\infty}\\frac{1}{t^n-1}=\\sum_{n=1}^{\\infty}\\frac{d(n)}{t^n}\n\\]\n\n其中 \\(d(n)\\) 表示 \\(n\\) 的正约数个数。",
+      "title": "整数底数 Lambert 级数的无理性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-110913-F47C-ErdosIntegerBaseLambertIrrationality",
+  "review_scope": {
+    "boundary_cases": "t = 2 和 n = 1 均包含。t = 1、非正整数底数及 n = 0 均在入口条件之外。t = 3/2 只属于有理主问。",
+    "correspondence": {
+      "conclusion": "目标证明该实数和具有 Irrational 性质，方向是证明 wishpool_target_prop。双语稿和外部声明均断言无理性。",
+      "correspondence": "x = 1/t 给出原刊 f 的倒数写法。令 q = 1/t 展开几何级数并按正整数因子对重排，两边均绝对收敛且同值。因此用其中一边作为 Irrational 的参数足以表达结论。",
+      "definitions": "n 从 1 遍历所有正整数，d(n) 是 n 的正约数个数。底数先转成实数再作自然数幂与实数除法。",
+      "hypotheses": "Lean 的 ℤ 和 2 ≤ t 精确表达双语稿的整数条件。ℕ+ 给出正整数索引，tⁿ−1 始终为正。",
+      "reviewer": "site-review-sx8oPuYpZzFo7PX40boeNIIEdR9quCIMML6DoXzIYYc",
+      "scope": "覆盖 E1049 每个整数 t ≥ 2 的特例。Chowla 的有理主问还包含 3/2 等非整数底数，1948 年总定理的其他分支还涉及负整数与正弦加权级数。",
+      "source_statement": "1948 年印本第 63 页定义 f(x) 并陈述关于整数 |t| > 1 的总定理，第 66 页开头明确结束 f(1/t) 的正底数证明。1988 年印本第 102 页开头独立重述整数 t > 1 的定理。"
+    },
+    "dependencies": "目标文件导入 Mathlib。书面等值使用几何级数和非负项重排。外部 Lean 解答另外依赖 Plectis 证书内核及其固定依赖，复用时需核对题仓允许的依赖和工具链。",
+    "domains": "底数属于 ℤ，指标属于 ℕ+，指数属于 ℕ，求和与无理性判定在 ℝ 中，约数计数取正整数。",
+    "nonvacuity": "t = 2 是满足前提的实例。每个合格底数的首项严格为正，两边都收敛，因此结论针对实际无限级数和。",
+    "preparer": "site-publication-73a927f853af546d03338ee5a0c21191d005181f",
+    "reviewer": "site-review-sx8oPuYpZzFo7PX40boeNIIEdR9quCIMML6DoXzIYYc",
+    "source_sha256": "8788b39c2cb360d84609d050cb8299faf1e80f05190aa85b84511ec64ac77a69",
+    "target_digest": "d55f6f48e0d9eacfe7550859eb38d14015a469d2776c89509a96367c39ee5649"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "On arithmetical properties of Lambert series, printed p. 63, first Lambert series in the theorem, and p. 66, opening paragraph completing the positive integer case. Exact scope restated in On the irrationality of certain series: problems and results, printed p. 102, opening paragraphs.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proved the result in 1948. Will Cook formalized the positive integer-base theorem in the cited Plectis Lean project.",
+    "revision": "73a927f853af546d03338ee5a0c21191d005181f",
+    "sha256": "8788b39c2cb360d84609d050cb8299faf1e80f05190aa85b84511ec64ac77a69"
+  },
+  "source_digest": "8788b39c2cb360d84609d050cb8299faf1e80f05190aa85b84511ec64ac77a69",
+  "sources": {
+    "README.md": {
+      "sha256": "8788b39c2cb360d84609d050cb8299faf1e80f05190aa85b84511ec64ac77a69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ t : ℤ, 2 ≤ t → Irrational (tsum (fun n : ℕ+ => (1 : ℝ) / ((t : ℝ) ^ (n : ℕ) - 1)))\n)\n",
+    "state": "preparing",
+    "target_digest": "d55f6f48e0d9eacfe7550859eb38d14015a469d2776c89509a96367c39ee5649"
+  },
+  "target_id": "proposition"
+}
