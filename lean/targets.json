@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-110913-F47C-ErdosIntegerBaseLambertIrrationality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d55f6f48e0d9eacfe7550859eb38d14015a469d2776c89509a96367c39ee5649",
+      "source": {
+        "revision": "7a0f04973ad2c2bb4bb0b76ab1d887b6000c33b1",
+        "path": "README.md",
+        "sha256": "7495db7ca0468e63970af2e289c80492d87198c92ecedeb5f1f7b6a048e7c4e1",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "On arithmetical properties of Lambert series, printed p. 63, first Lambert series in the theorem, and p. 66, opening paragraph completing the positive integer case. Exact scope restated in On the irrationality of certain series: problems and results, printed p. 102, opening paragraphs.",
+        "prior_credit": "Paul Erdős proved the result in 1948. Will Cook formalized the positive integer-base theorem in the cited Plectis Lean project."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer \\(t\\ge 2\\), the common value of the Lambert series\n\n\\[\n\\sum_{n=1}^{\\infty}\\frac{1}{t^n-1}=\\sum_{n=1}^{\\infty}\\frac{d(n)}{t^n}\n\\]\n\nis irrational, where \\(d(n)\\) is the number of positive divisors of \\(n\\).",
+          "title": "Irrationality of Lambert series at integer bases",
+          "value": "This target records Erdős’s irrationality theorem for every integer base at least two. It gives the integer-base case of Chowla’s question a precise target in the reciprocal form of the Lambert series."
+        },
+        "zh": {
+          "statement": "对每个整数 \\(t\\ge 2\\)，下列两种 Lambert 级数写法的共同和都是无理数。\n\n\\[\n\\sum_{n=1}^{\\infty}\\frac{1}{t^n-1}=\\sum_{n=1}^{\\infty}\\frac{d(n)}{t^n}\n\\]\n\n其中 \\(d(n)\\) 表示 \\(n\\) 的正约数个数。",
+          "title": "整数底数 Lambert 级数的无理性",
+          "value": "本命题形式化记录 Erdős 对所有至少为二的整数底数所证的无理性定理，为 Chowla 问题的整数底数情形固定一个使用倒数级数写法的目标。"
+        }
+      }
+    }
+  }
 }
