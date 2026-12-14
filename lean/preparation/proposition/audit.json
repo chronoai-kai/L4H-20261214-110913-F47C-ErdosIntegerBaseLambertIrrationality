@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The minimal admissible base is 2. The implication excludes 1, 0 and negative integers. The integer domain excludes 3/2.",
+      "clause": "integer-base",
+      "conclusion": "For each allowed base, the conclusion is the irrationality of its own real sum. The base does not depend on any summation index.",
+      "definitions": "t is the integer base. The coercion from ℤ to ℝ occurs inside the summand and preserves its order and value.",
+      "dependencies": "The comparison uses discreteness of ℤ and the order-preserving coercion from ℤ to ℝ. Mathlib supplies those types and coercions.",
+      "hypotheses": "The sole outer hypothesis is 2 ≤ t. For integers this is equivalent to t > 1, the lower bound stated on p. 102 of the 1988 text.",
+      "nonvacuity": "Taking t = 2 satisfies the premise and gives the classical Erdős–Borwein constant as an instance. Every larger integer is also included.",
+      "quantifiers": "For every t in ℤ, the implication applies separately to that t. The Chinese 对每个 and English For each have the same outer universal scope.",
+      "scope_and_credit": "This is the positive integer-base part of Erdős’s 1948 theorem, independently restated in 1988. Chowla’s conjecture ranges over every rational t > 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 被计入，n = 0 被排除。零指标会让 t⁰−1 为零，题面自然求和的定义没有该项。",
+      "clause": "positive-index",
+      "conclusion": "从第一项到任意高次幂的全支撑项参与同一个和，没有选取子序列或有限截断。",
+      "definitions": "ℕ+ 表示严格为正的自然数。目标将 n 强制转换成 ℕ 作为幂指数，保留指标的原值。",
+      "dependencies": "Mathlib 提供 ℕ+ 与 tsum。外部适配器的 tsum_pnat_eq_tsum_succ 将 n ≥ 1 与从 k = 0 起的 k + 1 对应。",
+      "hypotheses": "正性由 ℕ+ 类型给出，不需要再加 n ≥ 1 的前提。稿件公式两边均从 n = 1 求和。",
+      "nonvacuity": "对每个满足条件的底数，索引 1 及其所有后继都存在。首项为正，指标集合是无限的。",
+      "quantifiers": "对每个合格底数，tsum 遍历 ℕ+ 的全部元素，每个正整数恰有一个指标。指标是局部绑定变量，底数 t 在求和时固定。",
+      "scope_and_credit": "1948 年 f 的定义和 1988 年的等式均从第一项开始。Will Cook 的适配器按同一全支撑对内核结果重索引。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t = 2 且 n = 1 时该项为 1。排除 t = 1 和 n = 0 保证实数全定义除法的零分母约定不会介入。",
+      "clause": "real-reciprocal",
+      "conclusion": "该项与 1948 年 f(x) 在 x = 1/t 处的 xⁿ/(1−xⁿ) 逐项相等，也与双语题面左边的项相同。",
+      "definitions": "先将 t 转成实数，再取自然数指数的幂。分母是 t 的 n 次幂减一，分子是实数一。",
+      "dependencies": "用倒数代换、正分母上的分式运算和几何级数比较即可核对。Lean 目标中的实数幂和除法来自 Mathlib。",
+      "hypotheses": "由 t ≥ 2 和 n ≥ 1 得到 tⁿ ≥ 2，因此 tⁿ−1 严格为正。倒数在数学和 Lean 中都取正常的有限实数值。",
+      "nonvacuity": "令 q = 1/t，有 0 < q ≤ 1/2。倒数项严格为正，并由 qⁿ/(1−q) 控制，因此 tsum 表示收敛级数的正实数和。",
+      "quantifiers": "固定任意 t ≥ 2 后，该表达式对每个正整数 n 使用同一底数、实数除法和自然数幂。",
+      "scope_and_credit": "此项取 Erdős 1948 年 p. 63 所定义的第一种 Lambert 级数 f。同期论文中的正弦加权级数 g 有独立的定义和范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两种写法均保留 m = 1 的项，d(1) = 1。m = 0 没有进入任一索引。t = 1 也在恒等式的收敛范围之外。",
+      "clause": "equal-sums-and-divisors",
+      "conclusion": "逐项将 qⁿ/(1−qⁿ) 展开成 q^(nk) 的和，再重排非负项，得到 Σ d(m)q^m。Lean 的倒数和即双语题面所说的共同和。",
+      "definitions": "d(m) 计 m 的正约数。给定正约数 n，唯一的 k = m/n 与之组成有序正因子对，因此重排后系数恰是 d(m)。",
+      "dependencies": "使用几何级数、非负项重排与因子对计数。固定 Formal Conjectures 文件第 245–256 行给出恒等式，并在 |t| > 1 时调用收敛分支。",
+      "hypotheses": "令 q = 1/t。对所有实数 t > 1，0 < q < 1，左边受 qⁿ/(1−q) 控制，右边受 n qⁿ 控制，两级数都绝对收敛。",
+      "nonvacuity": "对 t = 2，两边均收敛且严格为正，展开得到 m = 2 的系数为 2，由因子对 (1,2) 与 (2,1) 提供。",
+      "quantifiers": "固定合格底数后，两边遍历所有正整数。展开左边第 n 项时也对 k ≥ 1 求和，再对每个正整数乘积 m = nk 收集系数。",
+      "scope_and_credit": "Erdős 1988 年 p. 102 印出的等式先列约数项写法，稿件交换两边后仍是同一等式。恒等式的实数适用范围不扩大无理性定理。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小底数 t = 2 的断言也须证明。个别底数的结果无法取代这个全称证明，非整数有理底数则不进入该命题。",
+      "clause": "affirmative-irrationality",
+      "conclusion": "正向证明 wishpool_target_prop 即建立原命题。外部适配器返回同一个 Irrational 结论，题仓提交入口对应 wishpool_solution。",
+      "definitions": "Irrational 是 Mathlib 对实数无理性的谓词。其输入是整个 tsum 的实数值，单项的有理性不决定无限和的有理性。",
+      "dependencies": "适配器第 105 行调用 irrational_erdosSum_full_support。证明内核第 8328–8331 行用存在性定理消去加权区块证书前提。",
+      "hypotheses": "仅假设整数 t ≥ 2。两种级数的收敛性和同值性由前述几何比较及重排推出，无需引入独立前提。",
+      "nonvacuity": "存在满足条件的底数，且对每个合格底数得到一个定义良好的实数和。结论排除该和的每个有理表示。",
+      "quantifiers": "Irrational 处在整数底数的全称量词和下界条件内，断言每一个合格底数的级数和值无法由任何有理数强制转换得到。",
+      "scope_and_credit": "Paul Erdős 完成 1948 年书面证明，Will Cook 提供固定 Lean 实现。本站 proved 状态等待题仓正式证明回执。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db8a479be742f80d8c69ba244b506b1e701e508fce5c4ee7da2f60db7c4fbb5b",
+  "repository": "lean4human/L4H-20261214-110913-F47C-ErdosIntegerBaseLambertIrrationality",
+  "reviewer_operation": "site-review-sx8oPuYpZzFo7PX40boeNIIEdR9quCIMML6DoXzIYYc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1948 年印本 p. 63 定义 f、陈述更广的整数定理并开始第一种级数的正底数证明。pp. 63–65 用同余构造控制底数展开中的长零块，再用约数估计约束尾项。p. 66 开头明确写出证明对 t > 1 完成。1988 年印本 p. 102 单列整数底数的无理性，随即另提 Chowla 的全部有理 t > 1 猜想，并在 p. 108 文献 [1] 回指 1948 年论文。代入 x = 1/t 与 Lambert 恒等式给出双语题面的两种形式。固定外部适配器和证书内核给出每个允许底数的正向证明源码，与冻结目标逐项等价。",
+  "source_digest": "8788b39c2cb360d84609d050cb8299faf1e80f05190aa85b84511ec64ac77a69",
+  "target_id": "proposition"
+}
